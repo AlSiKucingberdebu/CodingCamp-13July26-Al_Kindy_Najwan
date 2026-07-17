@@ -1,0 +1,378 @@
+/* ==========================================================================
+   To-Do Life Dashboard — Main Stylesheet
+   Tasks 2.1, 2.2, 2.3
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Task 2.1 — CSS Custom Properties & Theme System
+   -------------------------------------------------------------------------- */
+
+/* Light theme (default) */
+:root {
+  --color-bg:         #f5f5f5;
+  --color-surface:    #ffffff;
+  --color-text:       #1a1a1a;   /* contrast on surface: ~16:1 ✓ WCAG AA */
+  --color-text-muted: #555555;
+  --color-accent:     #d086f5;
+  --color-border:     #d1d5db;
+  --color-error:      #dc2626;
+  --color-done-text:  #6b7280;
+  --shadow-card:      0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Dark theme override */
+[data-theme="dark"] {
+  --color-bg:         #111827;
+  --color-surface:    #1f2937;
+  --color-text:       #f9fafb;   /* contrast on surface: ~13.5:1 ✓ WCAG AA */
+  --color-text-muted: #9ca3af;
+  --color-accent:     #a70cf5;
+  --color-border:     #374151;
+  --color-error:      #f87171;
+  --color-done-text:  #6b7280;
+  --shadow-card:      0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   Task 2.2 — Layout & Typography
+   -------------------------------------------------------------------------- */
+
+/* Box-sizing reset — prevents horizontal overflow at 320px */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Body base */
+body {
+  font-size: 16px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* App header */
+.app-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* FocusFlow */
+#head-dashboard{
+  color: var(--color-accent);
+}
+
+/* Widget grid */
+.widget-grid {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem;
+}
+
+/* Widget card */
+.widget {
+  background: var(--color-surface);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+}
+
+/* Widget headings / section labels — ensure ≥ 14px */
+.widget h2,
+.widget h3,
+.widget h4 {
+  font-size: 1rem;   /* 16px */
+  margin: 0 0 0.5rem 0;
+  color: var(--color-text);
+}
+
+/* --------------------------------------------------------------------------
+   Task 2.3 — Utility Classes & Widget-Specific Styles
+   -------------------------------------------------------------------------- */
+
+/* --- Utility: hidden --- */
+.hidden {
+  display: none !important;
+}
+
+/* --- Utility: inline error message --- */
+.error-msg {
+  color: var(--color-error);
+  font-size: 0.8rem;
+  display: inline-block;
+  margin-top: 0.25rem;
+}
+
+/* --- Utility: completed task text --- */
+.task-done {
+  text-decoration: line-through;
+  color: var(--color-done-text);
+}
+
+/* --- Utility: notification banner --- */
+.notification {
+  background: var(--color-surface);
+  border: 2px solid var(--color-accent);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+  text-align: center;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+/* --- Button base styles --- */
+button {
+  cursor: pointer;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.9rem;
+  transition: opacity 0.15s;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+/* --- Input fields --- */
+input[type="text"],
+input[type="number"],
+input[type="url"] {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  min-width: 0; /* allows shrinking inside flex containers */
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="url"]:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/* --- App title in header --- */
+.app-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* --------------------------------------------------------------------------
+   Widget 1 — Greeting
+   -------------------------------------------------------------------------- */
+
+#clock {
+  font-size: 4rem;
+  text-align: center;
+  font-family: monospace;
+  font-weight: bold;
+  color: var(--color-accent);
+  line-height: 1.2;
+}
+
+#date-display {
+  color: var(--color-text-muted);
+  text-align: center;
+  font-size: 0.95rem;
+  margin: 0.25rem 0;
+}
+
+#greeting-text {
+  font-size: 1.3rem;
+  padding: 30px;
+  text-align: center;
+  font-weight: 600;
+  margin: 0.5rem 0;
+  color: var(--color-text);
+}
+
+/* Username row: input + button side by side */
+.username-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.username-row input {
+  flex: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Widget 2 — To-Do List
+   -------------------------------------------------------------------------- */
+
+/* Add task row */
+.todo-add-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+#head-todolist {
+  font-size: 1.2rem;
+  padding: 3px;
+}
+
+.todo-add-row input {
+  flex: 1;
+}
+
+/* Task list container */
+#todo-list {
+  padding: 0;
+  margin: 0.5rem 0 0 0;
+}
+
+/* Each task list item */
+#todo-list li {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.95rem; /* ≥ 14px */
+}
+
+/* Remove border from last task */
+#todo-list li:last-child {
+  border-bottom: none;
+}
+
+/* Inline edit input in a task item */
+#todo-list li input[type="text"] {
+  flex: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Widget 3 — Focus Timer
+   -------------------------------------------------------------------------- */
+
+#timer-display {
+  font-size: 3rem;
+  text-align: center;
+  font-family: monospace;
+  font-weight: bold;
+  margin: 0.5rem 0;
+  color: var(--color-accent);
+}
+
+#head-focustimer {
+  font-size: 1.2rem;
+  padding: 3px;
+}
+
+/* Timer control buttons row */
+.timer-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+  flex-wrap: wrap;
+}
+
+/* Duration input + set button row */
+.duration-row {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.duration-row input {
+  width: 6rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   Widget 4 — Quick Links
+   -------------------------------------------------------------------------- */
+
+/* Add link form */
+.links-add-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+#head-quicklink {
+  font-size: 1.2rem;
+  padding: 3px;
+}
+
+.links-add-form input {
+  flex: 1;
+  min-width: 80px;
+}
+
+/* Links display area */
+#links-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Wrapper div for each link + its delete button */
+.link-item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Link anchor styled like a button */
+.link-item a {
+  cursor: pointer;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: opacity 0.15s;
+  white-space: nowrap;
+}
+
+.link-item a:hover {
+  opacity: 0.85;
+}
+
+/* Delete button inside .link-item — slightly subdued style */
+.link-item button {
+  padding: 0.3rem 0.5rem;
+  font-size: 0.8rem;
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+.link-item button:hover {
+  opacity: 0.75;
+  background: var(--color-bg);
+}

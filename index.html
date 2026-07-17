@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ── Header: branding + theme toggle ─────────────────────── -->
+  <header class="app-header">
+    <span class="app-title"><span id="head-dashboard">FocusFlow</span> Dashboard</span>
+    <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+  </header>
+
+  <!-- ── Main: 2×2 widget grid ───────────────────────────────── -->
+  <main class="widget-grid">
+
+    <!-- Widget 1: Greeting -->
+    <section class="widget" id="widget-greeting" aria-label="Greeting">
+      <div id="clock">00:00:00</div>
+      <div id="date-display"></div>
+      <div id="greeting-text"></div>
+      <div class="username-row">
+        <input type="text" id="username-input" maxlength="50"
+               placeholder="Enter your name…" aria-label="Your name">
+        <button id="username-submit">Set Name</button>
+      </div>
+    </section>
+
+    <!-- Widget 2: To-Do List -->
+    <section class="widget" id="widget-todo" aria-label="To-Do List">
+      <div id="head-todolist""><h2>To-Do-List!</h2></div>
+      <div class="todo-add-row">
+        <input type="text" id="todo-input" maxlength="500"
+               placeholder="Add a task…" aria-label="New task description">
+        <button id="todo-submit" aria-label="Add task">Add</button>
+      </div>
+      <ul id="todo-list" aria-label="Task list"></ul>
+    </section>
+
+    <!-- Widget 3: Focus Timer -->
+    <section class="widget" id="widget-timer" aria-label="Focus Timer">
+      <div id="head-focustimer"><h2>Focus Timer</h2></div>
+      <div id="timer-display">25:00</div>
+      <div class="timer-controls">
+        <button id="timer-start" aria-label="Start timer">Start</button>
+        <button id="timer-stop" aria-label="Stop timer">Stop</button>
+        <button id="timer-reset" aria-label="Reset timer">Reset</button>
+      </div>
+      <div class="duration-row">
+        <input type="number" id="duration-input" min="1" max="99"
+               placeholder="Minutes" aria-label="Timer duration in minutes">
+        <button id="duration-submit" aria-label="Set timer duration">Set</button>
+        <span id="duration-error" class="error-msg" aria-live="polite"></span>
+      </div>
+      <div id="timer-notification" class="notification hidden" aria-live="assertive">
+        🎉 Session complete! Take a break.
+      </div>
+    </section>
+
+    <!-- Widget 4: Quick Links -->
+    <section class="widget" id="widget-links" aria-label="Quick Links">
+      <div id="head-quicklink"><h2>Quick Link</h2></div>
+      <div class="links-add-form">
+        <input type="text" id="link-label-input" maxlength="100"
+               placeholder="Label" aria-label="Link label">
+        <span id="link-label-error" class="error-msg" aria-live="polite"></span>
+        <input type="url" id="link-url-input"
+               placeholder="https://…" aria-label="Link URL">
+        <span id="link-url-error" class="error-msg" aria-live="polite"></span>
+        <button id="link-submit" aria-label="Add quick link">Add Link</button>
+      </div>
+      <div id="links-list" aria-label="Quick links"></div>
+    </section>
+
+  </main>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
